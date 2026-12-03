@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panda Mirroring | Pencerminan Layar Android &amp; Kontrol Banyak Perangkat</title>
+<meta name="description" content="Panda adalah software pencerminan layar Android dan kontrol banyak perangkat untuk mengelola, menyinkronkan, dan mengotomatisasi perangkat Android dari Windows atau macOS.">
+<meta name="keywords" content="Panda Android mirroring, phone farm software, box phone farm setup, phone farm box software, control Android from PC, mirror Android to PC, screen mirroring for pc, android screen mirroring, control multiple android devices, manage multiple android devices, android synchronized control, android automation, script automation">
+<!-- Open Graph / Social Media -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Panda Mirroring - Manajemen Banyak Perangkat Android">
+<meta property="og:description" content="Tampilkan dan kendalikan layar beberapa perangkat Android dari Windows atau macOS, dengan sinkronisasi dan otomatisasi.">
+<meta property="og:image" content="https://panda.some3c.com/ue.jpg">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="128x128" href="/favicon-128x128.png">
+<link rel="icon" type="image/png" sizes="256x256" href="/favicon-256x256.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: "#0EAFFB",
+            secondary: "#FC4236",
+            background: "#0B1121",
+            surface: "#151E32",
+            "surface-hover": "#1e293b",
+          },
+          fontFamily: {
+            sans: ["Outfit", "sans-serif"],
+          },
+          boxShadow: {
+            'neon-blue': '0 0 20px rgba(14, 175, 251, 0.3)',
+            'neon-red': '0 0 20px rgba(252, 66, 54, 0.3)',
+          }
+        }
+      }
+    }
+</script>
+<style>
+    html {
+      scroll-behavior: smooth;
+    }
+    .text-gradient {
+      background: linear-gradient(to right, #0EAFFB, #FC4236);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .bg-gradient-primary {
+      background: linear-gradient(to right, #0EAFFB, #FC4236);
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B1121;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #0EAFFB;
+    }
+    /* Language dropdown */
+    .lang-dropdown {
+      position: relative;
+    }
+    .lang-dropdown-menu {
+      inset-inline-end: 0;
+      max-width: calc(100vw - 1.5rem);
+      max-height: 70vh;
+      overflow-y: auto;
+      display: none;
+      opacity: 0;
+      transform: translateY(-8px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .lang-dropdown.open .lang-dropdown-menu {
+      inset-inline-end: 0;
+      max-width: calc(100vw - 1.5rem);
+      max-height: 70vh;
+      overflow-y: auto;
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .lang-dropdown-menu a:hover {
+      background: rgba(14, 175, 251, 0.1);
+    }
+    /* RTL support for Arabic and Hebrew */
+    [dir="rtl"] {
+      text-align: right;
+    }
+  </style>
+<!-- Canonical & hreflang tags -->
+<link rel="canonical" href="https://panda.some3c.com/id/">
+<link rel="alternate" hreflang="en" href="https://panda.some3c.com/">
+<link rel="alternate" hreflang="es" href="https://panda.some3c.com/es/">
+<link rel="alternate" hreflang="de" href="https://panda.some3c.com/de/">
+<link rel="alternate" hreflang="fr" href="https://panda.some3c.com/fr/">
+<link rel="alternate" hreflang="it" href="https://panda.some3c.com/it/">
+<link rel="alternate" hreflang="pt-br" href="https://panda.some3c.com/pt-br/">
+<link rel="alternate" hreflang="ru" href="https://panda.some3c.com/ru/">
+<link rel="alternate" hreflang="nl" href="https://panda.some3c.com/nl/">
+<link rel="alternate" hreflang="ja" href="https://panda.some3c.com/ja/">
+<link rel="alternate" hreflang="ko" href="https://panda.some3c.com/ko/">
+<link rel="alternate" hreflang="ar" href="https://panda.some3c.com/ar/">
+<link rel="alternate" hreflang="he" href="https://panda.some3c.com/he/">
+<link rel="alternate" hreflang="id" href="https://panda.some3c.com/id/">
+<link rel="alternate" hreflang="x-default" href="https://panda.some3c.com/">
+<script>
+(function () {
+  const path = window.location.pathname;
+  const isExplicitLang = /^\/(?:en|es|de|fr|it|pt-br|ru|nl|ja|ko|ar|he|id)(?:\/|$)/i.test(path);
+  if (isExplicitLang) return;
+  const supportedEn = path === '/' || path === '';
+  const hasLanguageChoice = localStorage.getItem('panda-language-choice');
+  if (supportedEn) {
+    localStorage.setItem('panda-language-choice', 'en');
+    return;
+  }
+  if (!hasLanguageChoice) {
+    const lang = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+    const langMap = {
+      'es': '/es/', 'de': '/de/', 'fr': '/fr/', 'it': '/it/',
+      'pt': '/pt-br/', 'pt-br': '/pt-br/', 'ru': '/ru/',
+      'nl': '/nl/', 'ja': '/ja/', 'ko': '/ko/',
+      'ar': '/ar/', 'he': '/he/', 'id': '/id/'
+    };
+    const langCode = lang.toLowerCase().split(/[-_]/)[0];
+    const fullCode = lang.toLowerCase().replace('_', '-');
+    const target = langMap[fullCode] || langMap[langCode];
+    if (target) {
+      localStorage.setItem('panda-language-choice', langCode);
+      window.location.replace(target);
+    }
+  }
+})();
+</script>
+</head>
+<body class="bg-background text-slate-200 font-sans antialiased overflow-x-hidden">
+<!-- Navigation -->
+<nav class="fixed w-full z-50 top-0 border-b border-slate-800 bg-background/80 backdrop-blur-md">
+<div class="max-w-7xl mx-auto flex items-center justify-between gap-1.5 px-2.5 sm:px-6 py-3 sm:py-4">
+<div class="flex items-center space-x-2">
+<div class="shadow-neon-blue rounded-lg overflow-hidden flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 bg-primary/20 shrink-0">
+<img alt="Logo" class="w-6 h-6 object-contain" src="/favicon-48x48.png"/>
+</div>
+<span class="text-sm sm:text-base xl:text-xl font-bold text-white tracking-wide whitespace-nowrap">Panda<span class="hidden xl:inline"> - Pencerminan Layar Android</span></span>
+</div>
+<div class="hidden lg:flex space-x-6 font-medium">
+<a class="text-primary transition-colors hover:text-white" href="#">Beranda</a>
+<a class="text-slate-400 hover:text-primary transition-colors" href="#features">Fitur</a>
+<a class="text-slate-400 hover:text-primary transition-colors" href="#guide">Panduan</a>
+<a class="text-slate-400 hover:text-primary transition-colors" href="#faq">FAQ</a>
+<a class="text-slate-400 hover:text-primary transition-colors" href="https://doc.some3c.com/panda-manual/quickstart" target="_blank">Dokumentasi</a>
+</div>
+<div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+<a href="https://some3c.com" target="_blank" rel="noopener noreferrer" class="hidden md:flex items-center gap-1.5 px-3 py-1.5 border border-slate-700 hover:bg-slate-800 rounded-lg text-sm font-medium transition-colors">
+<svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+          Toko
+        </a>
+<a href="#Download" class="flex items-center gap-1.5 px-2 sm:px-3.5 py-1.5 sm:py-2 bg-gradient-primary text-xs sm:text-sm whitespace-nowrap max-w-[96px] sm:max-w-none truncate hover:opacity-90 rounded-lg text-sm font-medium text-white shadow-neon-blue transition-opacity">
+<svg class="hidden sm:block" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>
+          Unduh</a>
+<button id="mobile-menu-btn" type="button" aria-label="Menu" aria-expanded="false" class="lg:hidden p-1.5 sm:p-2 border border-slate-700 hover:bg-slate-800 rounded-lg text-slate-300" onclick="const m=document.getElementById('mobile-nav');const o=m.classList.toggle('hidden');this.setAttribute('aria-expanded',!o)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+<!-- Language Dropdown -->
+<div class="lang-dropdown relative" data-language-switcher>
+  <button class="flex items-center gap-1 px-2 sm:px-3 py-1.5 sm:py-2 border border-slate-700 text-xs sm:text-sm whitespace-nowrap hover:bg-slate-800 rounded-lg text-sm font-medium transition-colors" type="button" aria-haspopup="true" aria-expanded="false" onclick="const d=this.closest('.lang-dropdown');const o=d.classList.toggle('open');this.setAttribute('aria-expanded',o)">
+    <svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="12" cy="12" r="10"></circle>
+      <path d="M2 12h20"></path>
+      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+    </svg>
+    <span class="text-slate-300">ID</span>
+    <svg class="hidden sm:block" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="14" xmlns="http://www.w3.org/2000/svg"><polyline points="6 9 12 15 18 9"></polyline></svg>
+  </button>
+  <div class="lang-dropdown-menu absolute end-0 mt-2 w-48 bg-surface border border-slate-700 rounded-xl shadow-2xl overflow-hidden z-50">
+    <a class="flex items-center gap-2 px-4 py-2.5 text-sm text-slate-300 hover:bg-slate-800" href="/" onclick="localStorage.setItem('panda-language-choice','en')">
+      <span>English</span>
+      <span class="ml-auto text-xs text-slate-500">ID</span>
+    </a>
+    <a class="flex items-center gap-2 px-4 py-2.5 text-sm text-slate-300 hover:bg-slate-800" href="/es/" onclick="localStorage.setItem('panda-language-choice','es')">
+      <span>Español</span>
+      <span class="ml-auto text-xs text-slate-500">ES</span>
+    </a>
+    <a class="flex items-center gap-2 px-4 py-2.5 text-sm text-slate-300 hover:bg-slate-800" href="/de/" onclick="localStorage.setItem('panda-language-choice','de')">
+      <span>Deutsch</span>
+      <span class="ml-auto text-xs text-slate-500">DE</span>
+    </a>
+    <a class="flex items-center gap-2 px-4 py-2.5 text-sm text-slate-300 hover:bg-slate-800" href="/fr/" onclick="localStorage.setItem('panda-language-choice','fr')">
+      <span>Français</span>
+      <span class="ml-auto text-xs text-slate-500">FR</span>
+    </a>
+    <a class="flex items-center gap-2 px-4 py-2.5 text-sm text-slate-300 hover:bg-slate-800" href="/it/" onclick="localStorage.setItem('panda-language-choice','it')">
+      <span>Italiano</span>
+      <span class="ml-auto text-xs text-slate-500">IT</span>
+    </a>
+    <a class="flex items-center gap-2 px-4 py-2.5 text-sm text-slate-300 hover:bg-slate-800" href="/pt-br/" onclick="localStorage.setItem('panda-language-choice','pt-br')">
+      <span>Português (BR)</span>
+      <span class="ml-auto text-xs text-slate-500">PT-BR</span>
+    </a>
+    <a class="flex items-center gap-2 px-4 py-2.5 text-sm text-slate-300 hover:bg-slate-800" href="/ru/" onclick="localStorage.setItem('panda-language-choice','ru')">
+      <span>Русский</span>
+      <span class="ml-auto text-xs text-slate-500">RU</span>
+    </a>
+    <a class="flex items-center gap-2 px-4 py-2.5 text-sm text-slate-300 hover:bg-slate-800" href="/nl/" onclick="localStorage.setItem('panda-language-choice','nl')">
+      <span>Nederlands</span>
+      <span class="ml-auto text-xs text-slate-500">NL</span>
+    </a>
+    <a class="flex items-center gap-2 px-4 py-2.5 text-sm text-slate-300 hover:bg-slate-800" href="/ja/" onclick="localStorage.setItem('panda-language-choice','ja')">
+      <span>日本語</span>
+      <span class="ml-auto text-xs text-slate-500">JA</span>
+    </a>
+    <a class="flex items-center gap-2 px-4 py-2.5 text-sm text-slate-300 hover:bg-slate-800" href="/ko/" onclick="localStorage.setItem('panda-language-choice','ko')">
+      <span>한국어</span>
+      <span class="ml-auto text-xs text-slate-500">KO</span>
+    </a>
+    <a class="flex items-center gap-2 px-4 py-2.5 text-sm text-slate-300 hover:bg-slate-800" href="/ar/" onclick="localStorage.setItem('panda-language-choice','ar')" dir="rtl">
+      <span>العربية</span>
+      <span class="ml-auto text-xs text-slate-500">AR</span>
+    </a>
+    <a class="flex items-center gap-2 px-4 py-2.5 text-sm text-slate-300 hover:bg-slate-800" href="/he/" onclick="localStorage.setItem('panda-language-choice','he')" dir="rtl">
+      <span>עברית</span>
+      <span class="ml-auto text-xs text-slate-500">HE</span>
+    </a>
+    <a class="flex items-center gap-2 px-4 py-2.5 text-sm text-white bg-primary/10" href="/id/" onclick="localStorage.setItem('panda-language-choice','id')">
+      <span>Bahasa Indonesia</span>
+      <span class="ml-auto text-xs text-slate-500">ID</span>
+    </a>
+  </div>
+</div>
+</div>
+</div>
+<div id="mobile-nav" class="hidden lg:hidden border-t border-slate-800 bg-background/95 px-4 py-3 space-y-2 text-sm">
+  <a class="block py-1.5 text-slate-300 hover:text-primary" href="#features">Fitur</a>
+  <a class="block py-1.5 text-slate-300 hover:text-primary" href="#guide">Panduan</a>
+  <a class="block py-1.5 text-slate-300 hover:text-primary" href="#faq">FAQ</a>
+  <a class="block py-1.5 text-slate-300 hover:text-primary" href="#Download">Unduh</a>
+  <a class="block py-1.5 text-slate-300 hover:text-primary" href="https://doc.some3c.com/panda-manual/quickstart" target="_blank" rel="noopener noreferrer">Dokumentasi</a>
+</div>
+</nav>
+<main>
+<!-- Hero Section -->
+<section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+<div class="absolute top-0 left-1/4 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px] pointer-events-none"></div>
+<div class="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-secondary/10 rounded-full blur-[120px] pointer-events-none"></div>
+<div class="max-w-7xl mx-auto px-6 relative z-10 text-center lg:text-left">
+<div class="lg:flex items-center gap-12">
+<div class="lg:w-1/2">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 border border-primary/20 rounded-full text-primary text-xs font-bold tracking-widest uppercase mb-6">
+<div class="relative flex h-3 w-3">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 flex items-center justify-center">
+<img alt="" class="w-full h-full object-contain" src="/favicon-48x48.png"/>
+</span></div>
+            Selalu Diperbarui
+          </div>
+<h1 class="text-4xl md:text-7xl font-extrabold tracking-tight text-white leading-[1.1] mb-6">
+            Panda Mirroring <br/><span class="text-gradient">untuk Android</span>
+          </h1>
+<p class="text-lg md:text-xl text-slate-400 mb-10 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            Tampilkan dan kendalikan layar beberapa perangkat Android dari Windows atau macOS. Kelompokkan perangkat, sinkronkan input, dan kelola pengujian aplikasi dari satu antarmuka.
+          </p>
+<div class="flex flex-wrap justify-center lg:justify-start gap-4 mb-12">
+<a href="#Download" class="bg-gradient-primary hover:scale-105 active:scale-95 text-white font-bold py-4 px-10 rounded-xl shadow-neon-blue transition-all flex items-center gap-2 group">
+<svg class="group-hover:translate-y-0.5 transition-transform" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="22" xmlns="http://www.w3.org/2000/svg">
+<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line>
+</svg>
+                Unduh Panda</a>
+<a href="https://youtu.be/L8h_i-ut1RM" target="_blank" rel="noopener noreferrer" class="border border-slate-600 hover:bg-slate-800 text-white font-bold py-4 px-10 rounded-xl transition-all flex items-center gap-2">
+<svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg">
+<polygon points="5 3 19 12 5 21 5 3"></polygon>
+</svg>
+                TONTON DEMO
+              </a>
+</div>
+<div class="flex flex-wrap justify-center lg:justify-start gap-6 opacity-60 grayscale hover:grayscale-0 transition-all text-sm">
+<div class="flex items-center gap-2">
+<svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg">
+<rect height="14" rx="2" width="20" x="2" y="3"></rect>
+<line x1="8" x2="16" y1="21" y2="21"></line>
+<line x1="12" x2="12" y1="17" y2="21"></line>
+</svg>
+              Windows 10/11
+            </div>
+<div class="flex items-center gap-2">
+<svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><rect height="14" rx="2" width="20" x="2" y="3"></rect><path d="M8 21h8"></path><path d="M12 17v4"></path></svg>
+              MacOS 12+
+            </div>
+<div class="flex items-center gap-2">
+<svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg">
+<rect height="20" rx="2" ry="2" width="14" x="5" y="2"></rect>
+<path d="M12 18h.01"></path>
+</svg>
+              Android 6.0+
+            </div>
+</div>
+</div>
+<div class="lg:w-1/2 mt-16 lg:mt-0 relative">
+<div class="relative z-10 bg-slate-900 border border-slate-700 p-2 rounded-2xl shadow-2xl transform lg:rotate-2 hover:rotate-0 transition-transform duration-500">
+<img alt="Dashboard Preview" class="rounded-xl w-full h-auto grayscale-[0.2]" src="/ue.jpg">
+<div class="absolute -bottom-6 -right-6 bg-surface border border-slate-700 p-4 rounded-xl shadow-xl hidden md:block">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+<span class="text-xs font-bold text-slate-300">Status Server: Online</span>
+</div>
+<div class="text-xl font-bold text-white">Gratis Hingga 40 Perangkat</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SEO Introduction -->
+<section class="py-16">
+<div class="max-w-4xl mx-auto px-6 text-center">
+<h2 class="text-3xl md:text-5xl font-bold text-white mb-6">
+        Software Kontrol Banyak Perangkat Android
+      </h2>
+<p class="text-slate-400 text-lg leading-relaxed max-w-3xl mx-auto">
+        Panda adalah software kontrol banyak perangkat Android untuk developer, tim QA, dan bisnis. Kendalikan, cerminkan layar, sinkronkan, dan otomatisasi beberapa perangkat Android dari satu komputer Windows atau Mac.
+      </p>
+</div>
+</section>
+<!-- Features Grid -->
+<section class="py-24 bg-slate-900/30" id="features">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-16">
+<h2 class="text-3xl md:text-5xl font-bold text-white mb-4">Keunggulan Utama</h2>
+<p class="text-slate-400 max-w-2xl mx-auto">Dirancang untuk penggunaan skala besar, respons instan, dan stabilitas tinggi.</p>
+</div>
+<div class="grid items-stretch md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Feature 1 -->
+<div class="bg-surface p-8 rounded-2xl border border-slate-800 hover:border-primary/50 transition-all group hover:-translate-y-1 duration-300 flex flex-col h-full min-h-[360px]">
+<div class="bg-slate-800 w-12 h-12 rounded-xl flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
+<svg class="text-primary" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+</div>
+<h3 class="text-xl font-bold text-white mb-3 group-hover:text-primary transition-colors">Sinkronisasi Massal</h3>
+<p class="text-slate-400 mb-6 text-sm leading-relaxed flex-grow min-h-[96px]">Kirim ketikan, sentuhan, dan perintah ke ratusan perangkat secara bersamaan dengan latensi rendah untuk operasi satu-ke-banyak.</p>
+<div class="flex gap-4 mt-auto">
+<div class="bg-slate-900/50 border border-slate-800 px-3 py-1.5 rounded-lg">
+<div class="text-[10px] text-slate-500 uppercase tracking-wider font-bold">Response</div>
+<div class="text-xs font-semibold text-primary">Real-Time</div>
+</div>
+<div class="bg-slate-900/50 border border-slate-800 px-3 py-1.5 rounded-lg">
+<div class="text-[10px] text-slate-500 uppercase tracking-wider font-bold">Control</div>
+<div class="text-xs font-semibold text-primary">One-to-Many</div>
+</div>
+</div>
+</div>
+<!-- Feature 2 -->
+<div class="bg-surface p-8 rounded-2xl border border-slate-800 hover:border-primary/50 transition-all group hover:-translate-y-1 duration-300 flex flex-col h-full min-h-[360px]">
+<div class="bg-slate-800 w-12 h-12 rounded-xl flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
+<svg class="text-secondary" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<rect height="8" rx="1" width="8" x="3" y="3"></rect>
+<rect height="8" rx="1" width="8" x="13" y="3"></rect>
+<rect height="8" rx="1" width="8" x="3" y="13"></rect>
+<rect height="8" rx="1" width="8" x="13" y="13"></rect>
+</svg>
+</div>
+<h3 class="text-xl font-bold text-white mb-3 group-hover:text-primary transition-colors">Dasbor Visual</h3>
+<p class="text-slate-400 mb-6 text-sm leading-relaxed flex-grow min-h-[96px]">Pratinjau layar real-time untuk semua perangkat yang terhubung. Pantau status perangkat dari satu tampilan terpadu.</p>
+<div class="flex gap-4 mt-auto">
+<div class="bg-slate-900/50 border border-slate-800 px-3 py-1.5 rounded-lg">
+<div class="text-[10px] text-slate-500 uppercase tracking-wider font-bold">Refresh</div>
+<div class="text-xs font-semibold text-primary">24 FPS</div>
+</div>
+<div class="bg-slate-900/50 border border-slate-800 px-3 py-1.5 rounded-lg">
+<div class="text-[10px] text-slate-500 uppercase tracking-wider font-bold">Modes</div>
+<div class="text-xs font-semibold text-primary">Grid</div>
+</div>
+</div>
+</div>
+<!-- Feature 3 -->
+<div class="bg-surface p-8 rounded-2xl border border-slate-800 hover:border-primary/50 transition-all group hover:-translate-y-1 duration-300 flex flex-col h-full min-h-[360px]">
+<div class="bg-slate-800 w-12 h-12 rounded-xl flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
+<svg class="text-primary" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<rect height="14" rx="2" ry="2" width="20" x="2" y="3"></rect>
+<line x1="8" x2="16" y1="21" y2="21"></line>
+<line x1="12" x2="12" y1="17" y2="21"></line>
+</svg>
+</div>
+<h3 class="text-xl font-bold text-white mb-3 group-hover:text-primary transition-colors">Pencerminan Layar USB &amp; Wi-Fi</h3>
+<p class="text-slate-400 mb-6 text-sm leading-relaxed flex-grow min-h-[96px]">Berbasis protokol ADB standar, mendukung pencerminan layar HD yang stabil melalui kabel USB maupun Wi-Fi.</p>
+<div class="flex gap-4 mt-auto">
+<div class="bg-slate-900/50 border border-slate-800 px-3 py-1.5 rounded-lg">
+<div class="text-[10px] text-slate-500 uppercase tracking-wider font-bold">Connect</div>
+<div class="text-xs font-semibold text-primary">OTG/USB</div>
+</div>
+<div class="bg-slate-900/50 border border-slate-800 px-3 py-1.5 rounded-lg">
+<div class="text-[10px] text-slate-500 uppercase tracking-wider font-bold">Dukungan</div>
+<div class="text-xs font-semibold text-primary">Android 6+</div>
+</div>
+</div>
+</div>
+<!-- Feature 4 -->
+<div class="bg-surface p-8 rounded-2xl border border-slate-800 hover:border-primary/50 transition-all group hover:-translate-y-1 duration-300 flex flex-col h-full min-h-[360px]">
+<div class="bg-slate-800 w-12 h-12 rounded-xl flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
+<svg class="text-secondary" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><rect height="7" rx="1" width="7" x="3" y="3"></rect><rect height="7" rx="1" width="7" x="14" y="3"></rect><rect height="7" rx="1" width="7" x="14" y="14"></rect><rect height="7" rx="1" width="7" x="3" y="14"></rect></svg>
+</div>
+<h3 class="text-xl font-bold text-white mb-3 group-hover:text-primary transition-colors">Manajemen Aplikasi</h3>
+<p class="text-slate-400 mb-6 text-sm leading-relaxed flex-grow min-h-[96px]">Mendukung buka aplikasi massal, pasang/hapus APK, transfer file, dan bersihkan cache di banyak perangkat sekaligus.</p>
+<div class="flex gap-4 mt-auto">
+<div class="bg-slate-900/50 border border-slate-800 px-3 py-1.5 rounded-lg">
+<div class="text-[10px] text-slate-500 uppercase tracking-wider font-bold">Mode</div>
+<div class="text-xs font-semibold text-primary">Individual</div>
+</div>
+<div class="bg-slate-900/50 border border-slate-800 px-3 py-1.5 rounded-lg">
+<div class="text-[10px] text-slate-500 uppercase tracking-wider font-bold">Actions</div>
+<div class="text-xs font-semibold text-primary">Synchronous</div>
+</div>
+</div>
+</div>
+<!-- Feature 5 -->
+<div class="bg-surface p-8 rounded-2xl border border-slate-800 hover:border-primary/50 transition-all group hover:-translate-y-1 duration-300 flex flex-col h-full min-h-[360px]">
+<div class="bg-slate-800 w-12 h-12 rounded-xl flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
+<svg class="text-primary" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<rect height="12" rx="2" width="20" x="2" y="6"></rect>
+<path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M10 14h.01M14 14h.01M18 14h.01"></path>
+</svg>
+</div>
+<h3 class="text-xl font-bold text-white mb-3 group-hover:text-primary transition-colors">Keyboard &amp; Mouse</h3>
+<p class="text-slate-400 mb-6 text-sm leading-relaxed flex-grow min-h-[96px]">Simpan teks yang sering dipakai sebagai template dan kirim input tersinkronisasi secara massal, termasuk karakter, emoji, dan clipboard.</p>
+<div class="flex gap-4 mt-auto">
+<div class="bg-slate-900/50 border border-slate-800 px-3 py-1.5 rounded-lg">
+<div class="text-[10px] text-slate-500 uppercase tracking-wider font-bold">Mode</div>
+<div class="text-xs font-semibold text-primary">Individual</div>
+</div>
+<div class="bg-slate-900/50 border border-slate-800 px-3 py-1.5 rounded-lg">
+<div class="text-[10px] text-slate-500 uppercase tracking-wider font-bold">Actions</div>
+<div class="text-xs font-semibold text-primary">Synchronous</div>
+</div>
+</div>
+</div>
+<!-- Feature 6 -->
+<div class="bg-surface p-8 rounded-2xl border border-slate-800 hover:border-primary/50 transition-all group hover:-translate-y-1 duration-300 flex flex-col h-full min-h-[360px]">
+<div class="bg-slate-800 w-12 h-12 rounded-xl flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
+<svg class="text-secondary" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<rect height="18" rx="2" ry="2" width="18" x="3" y="3"></rect>
+<path d="m10 10-2 2 2 2"></path>
+<path d="m14 14 2-2-2-2"></path>
+</svg>
+</div>
+<h3 class="text-xl font-bold text-white mb-3 group-hover:text-primary transition-colors">Otomatisasi Cerdas</h3>
+<p class="text-slate-400 mb-6 text-sm leading-relaxed flex-grow min-h-[96px]">Rekam dan putar ulang urutan aksi, otomatisasi operasi batch, serta jalankan tugas terjadwal tanpa intervensi manual.</p>
+<div class="flex gap-4 mt-auto">
+<div class="bg-slate-900/50 border border-slate-800 px-3 py-1.5 rounded-lg">
+<div class="text-[10px] text-slate-500 uppercase tracking-wider font-bold">Scripts</div>
+<div class="text-xs font-semibold text-primary">JS/ADB</div>
+</div>
+<div class="bg-slate-900/50 border border-slate-800 px-3 py-1.5 rounded-lg">
+<div class="text-[10px] text-slate-500 uppercase tracking-wider font-bold">Flow</div>
+<div class="text-xs font-semibold text-primary">Visual</div>
+</div>
+</div>
+</div>
+<!-- Feature 7 -->
+<div class="bg-surface p-8 rounded-2xl border border-slate-800 hover:border-primary/50 transition-all group hover:-translate-y-1 duration-300 flex flex-col h-full min-h-[360px]">
+<div class="bg-slate-800 w-12 h-12 rounded-xl flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
+<svg class="text-secondary" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"></line><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"></line></svg>
+</div>
+<h3 class="text-xl font-bold text-white mb-3 group-hover:text-primary transition-colors">Berbagi Perangkat</h3>
+<p class="text-slate-400 mb-6 text-sm leading-relaxed flex-grow min-h-[96px]">Bagikan perangkat Android yang terhubung dengan pengguna lain agar tim lebih mudah berkolaborasi.</p>
+<div class="flex gap-4 mt-auto">
+<div class="bg-slate-900/50 border border-slate-800 px-3 py-1.5 rounded-lg"><div class="text-[10px] text-slate-500 uppercase tracking-wider font-bold">Access</div><div class="text-xs font-semibold text-primary">Shared</div></div>
+<div class="bg-slate-900/50 border border-slate-800 px-3 py-1.5 rounded-lg"><div class="text-[10px] text-slate-500 uppercase tracking-wider font-bold">Users</div><div class="text-xs font-semibold text-primary">Multi-User</div></div>
+</div>
+</div>
+<!-- Feature 8 -->
+<div class="bg-surface p-8 rounded-2xl border border-slate-800 hover:border-primary/50 transition-all group hover:-translate-y-1 duration-300 flex flex-col h-full min-h-[360px]">
+<div class="bg-slate-800 w-12 h-12 rounded-xl flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
+<svg class="text-primary" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><rect height="7" rx="1" width="7" x="3" y="4"></rect><rect height="7" rx="1" width="7" x="14" y="4"></rect><rect height="7" rx="1" width="7" x="3" y="13"></rect><rect height="7" rx="1" width="7" x="14" y="13"></rect></svg>
+</div>
+<h3 class="text-xl font-bold text-white mb-3 group-hover:text-primary transition-colors">Multi-ADB &amp; Proyeksi Kepadatan Tinggi</h3>
+<p class="text-slate-400 mb-6 text-sm leading-relaxed flex-grow min-h-[96px]">Mendukung banyak koneksi ADB secara paralel, dengan pencerminan layar lokal hingga 1.000 perangkat Android sesuai kapasitas hardware.</p>
+<div class="flex gap-4 mt-auto">
+<div class="bg-slate-900/50 border border-slate-800 px-3 py-1.5 rounded-lg"><div class="text-[10px] text-slate-500 uppercase tracking-wider font-bold">ADB</div><div class="text-xs font-semibold text-primary">Multi-ADB</div></div>
+<div class="bg-slate-900/50 border border-slate-800 px-3 py-1.5 rounded-lg"><div class="text-[10px] text-slate-500 uppercase tracking-wider font-bold">Projection</div><div class="text-xs font-semibold text-primary">Up to 1,000</div></div>
+</div>
+</div>
+<!-- Feature 9 -->
+<div class="bg-surface p-8 rounded-2xl border border-slate-800 hover:border-primary/50 transition-all group hover:-translate-y-1 duration-300 flex flex-col h-full min-h-[360px]">
+<div class="bg-slate-800 w-12 h-12 rounded-xl flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
+<svg class="text-secondary" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><rect height="6" rx="1" width="7" x="3" y="4"></rect><rect height="6" rx="1" width="7" x="14" y="4"></rect><rect height="6" rx="1" width="7" x="3" y="14"></rect><rect height="6" rx="1" width="7" x="14" y="14"></rect><path d="M10 7h4"></path><path d="M10 17h4"></path></svg>
+</div>
+<h3 class="text-xl font-bold text-white mb-3 group-hover:text-primary transition-colors">Manajemen Grup Perangkat</h3>
+<p class="text-slate-400 mb-6 text-sm leading-relaxed flex-grow min-h-[96px]">Organize connected devices into groups and apply control, input, and app operations to selected devices for faster batch workflows.</p>
+<div class="flex gap-4 mt-auto">
+<div class="bg-slate-900/50 border border-slate-800 px-3 py-1.5 rounded-lg"><div class="text-[10px] text-slate-500 uppercase tracking-wider font-bold">Groups</div><div class="text-xs font-semibold text-primary">Flexible</div></div>
+<div class="bg-slate-900/50 border border-slate-800 px-3 py-1.5 rounded-lg"><div class="text-[10px] text-slate-500 uppercase tracking-wider font-bold">Actions</div><div class="text-xs font-semibold text-primary">Batch</div></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Guide / Steps -->
+<section class="py-24 border-y border-slate-800" id="guide">
+<div class="max-w-7xl mx-auto px-6">
+<div class="lg:flex items-center gap-16">
+<div class="lg:w-1/2 mb-12 lg:mb-0">
+<h2 class="text-3xl md:text-5xl font-bold text-white mb-8">Mulai dalam <span class="text-primary">3 Menit</span></h2>
+<div class="space-y-8">
+<div class="flex gap-6 group">
+<div class="flex-shrink-0 w-12 h-12 bg-slate-800 rounded-full flex items-center justify-center text-primary font-bold group-hover:bg-primary group-hover:text-white transition-all duration-300">01</div>
+<div>
+<h3 class="text-xl font-bold text-white mb-2">Unduh &amp; Pasang</h3>
+<p class="text-slate-400 leading-relaxed">Unduh installer dari halaman unduhan di situs ini lalu jalankan instalasi satu klik.</p>
+</div>
+</div>
+<div class="flex gap-6 group">
+<div class="flex-shrink-0 w-12 h-12 bg-slate-800 rounded-full flex items-center justify-center text-primary font-bold group-hover:bg-primary group-hover:text-white transition-all duration-300">02</div>
+<div>
+<h3 class="text-xl font-bold text-white mb-2">Enable USB Debugging</h3>
+<p class="text-slate-400 leading-relaxed">Hubungkan HP ke komputer - Aktifkan Opsi Developer - Nyalakan USB debugging - Izinkan akses PC.</p>
+</div>
+</div>
+<div class="flex gap-6 group">
+<div class="flex-shrink-0 w-12 h-12 bg-slate-800 rounded-full flex items-center justify-center text-primary font-bold group-hover:bg-primary group-hover:text-white transition-all duration-300">03</div>
+<div>
+<h3 class="text-xl font-bold text-white mb-2">Mulai Mengelola</h3>
+<p class="text-slate-400 leading-relaxed">Perangkat akan otomatis muncul di panel Panda. Anda bisa langsung mengontrol secara bersamaan atau satu per satu.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="lg:w-1/2">
+<div class="bg-gradient-to-br from-primary/20 to-secondary/20 p-8 rounded-3xl border border-white/5">
+<div class="aspect-video bg-slate-950 rounded-xl overflow-hidden flex items-center justify-center relative group cursor-pointer">
+<img alt="Tutorial" class="opacity-40 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="/usb-debugging.jpg" loading="lazy">
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-20 h-20 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform">
+<a href="https://doc.some3c.com/panda-manual/usb-connect-phone#id-2..how-to-turn-on-usb-debugging-mode" target="_blank" rel="noopener noreferrer" aria-label="Aktifkan USB debugging"><svg class="text-white ml-1" fill="currentColor" height="32" viewBox="0 0 24 24" width="32" xmlns="http://www.w3.org/2000/svg"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg></a>
+</div>
+</div>
+</div>
+<p class="mt-6 text-center text-sm text-slate-400 font-medium">Koneksi ADB USB &amp; Wi-Fi — tampilkan dan kendalikan perangkat Android secara real-time tanpa root.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-24 bg-slate-900/10" id="interface-preview">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-12">
+<h2 class="text-3xl md:text-5xl font-bold text-white mb-4">Dukungan Multi-Platform</h2>
+<p class="text-slate-400">Pilih sistem operasi Anda, unduh, dan pasang untuk mulai menggunakan.</p>
+</div>
+<div class="flex justify-center mb-12">
+<div class="bg-surface p-1.5 rounded-2xl border border-slate-800 flex flex-wrap items-center justify-center shadow-2xl gap-1">
+<button class="tab-btn px-6 py-2.5 rounded-xl text-sm font-bold transition-all duration-300 bg-gradient-primary text-white shadow-neon-blue" id="btn-desktop" onclick="switchTab('desktop')">
+            Panda
+          </button>
+<button class="tab-btn px-6 py-2.5 rounded-xl text-sm font-bold transition-all duration-300 text-slate-400 hover:text-white" id="btn-PandaClassic" onclick="switchTab('PandaClassic')">
+            Panda Classic
+          </button>
+<button class="tab-btn px-6 py-2.5 rounded-xl text-sm font-bold transition-all duration-300 text-slate-400 hover:text-white" id="btn-PandaMac" onclick="switchTab('PandaMac')">
+            Panda for Mac
+          </button>
+</div>
+</div>
+<div class="relative mx-auto border border-slate-700 rounded-2xl overflow-hidden bg-slate-950 shadow-2xl transition-all duration-500 hover:border-primary/30" style="max-width: 100%;">
+<img alt="Panda Android Screen Projection" class="w-full h-auto block" id="img-desktop" src="/pandas.jpg" loading="lazy" style="width: 2160px; max-width: 100%;"/>
+<img alt="Panda Classic Android Screen Projection" class="w-full h-auto hidden" id="img-PandaClassic" src="/PandaClassic.jpg" loading="lazy" style="width: 2160px; max-width: 100%;"/>
+<img alt="Panda Mac OS Android Screen Projection" class="w-full h-auto hidden" id="img-PandaMac" src="/PandaClassic.jpg" loading="lazy" style="width: 2160px; max-width: 100%;"/>
+</div>
+</div>
+</section>
+<script>
+    function switchTab(activeType) {
+      const types = ['desktop', 'PandaClassic', 'PandaMac'];
+      types.forEach(type => {
+        const btn = document.getElementById(`btn-${type}`);
+        const img = document.getElementById(`img-${type}`);
+        if (type === activeType) {
+          btn.classList.add('bg-gradient-primary', 'text-white', 'shadow-neon-blue');
+          btn.classList.remove('text-slate-400');
+          img.classList.remove('hidden');
+          img.classList.add('block');
+        } else {
+          btn.classList.remove('bg-gradient-primary', 'text-white', 'shadow-neon-blue');
+          btn.classList.add('text-slate-400');
+          img.classList.add('hidden');
+          img.classList.remove('block');
+        }
+      });
+    }
+  </script>
+<!-- FAQ Section -->
+<section class="py-24" id="faq">
+<div class="max-w-4xl mx-auto px-6">
+<div class="text-center mb-16">
+<svg class="mx-auto text-primary mb-4" fill="none" height="40" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="40" xmlns="http://www.w3.org/2000/svg"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+<h2 class="text-3xl md:text-5xl font-bold text-white mb-4">Pertanyaan yang Sering Diajukan (FAQ)</h2>
+<p class="text-slate-400">Semua hal penting tentang Panda Mirroring.</p>
+</div>
+<div class="bg-surface rounded-3xl border border-slate-800 p-8 md:p-12 shadow-2xl">
+<div class="faq-item border-b border-slate-800">
+<button type="button" aria-expanded="true" class="faq-button w-full py-6 flex items-center justify-between text-left group transition-colors" data-faq="0">
+<span class="faq-question text-lg font-semibold pr-8 transition-colors text-primary">Apa itu Panda Android Screen Mirroring?</span>
+<svg class="faq-minus text-primary flex-shrink-0" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path></svg>
+<svg class="faq-plus text-slate-500 flex-shrink-0 hidden group-hover:text-primary transition-colors" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+</button>
+<div class="faq-answer overflow-hidden transition-all duration-300 ease-in-out max-h-96 pb-6">
+<p class="text-slate-400 leading-relaxed text-sm md:text-base">Panda adalah software pencerminan layar Android dan kontrol banyak perangkat untuk melihat, mengendalikan, menyinkronkan, dan mengelola banyak HP Android dari komputer Windows atau Mac.</p>
+</div>
+</div>
+<div class="faq-item border-b border-slate-800">
+<button type="button" aria-expanded="false" class="faq-button w-full py-6 flex items-center justify-between text-left group transition-colors" data-faq="1">
+<span class="faq-question text-lg font-semibold pr-8 transition-colors">Bagaimana cara mengunduh Panda Mirroring?</span>
+<svg class="faq-minus text-primary flex-shrink-0 hidden" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path></svg>
+<svg class="faq-plus text-slate-500 flex-shrink-0 group-hover:text-primary transition-colors" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+</button>
+<div class="faq-answer overflow-hidden transition-all duration-300 ease-in-out max-h-0">
+<p class="text-slate-400 leading-relaxed text-sm md:text-base">Unduh installer Panda terbaru dari bagian unduhan di halaman ini. Pilih versi sesuai sistem operasi Anda, pasang, lalu jalankan Panda untuk mulai menghubungkan perangkat Android.</p>
+</div>
+</div>
+<div class="faq-item border-b border-slate-800">
+<button type="button" aria-expanded="false" class="faq-button w-full py-6 flex items-center justify-between text-left group transition-colors" data-faq="2">
+<span class="faq-question text-lg font-semibold pr-8 transition-colors">Berapa banyak perangkat Android yang bisa dikendalikan Panda?</span>
+<svg class="faq-minus text-primary flex-shrink-0 hidden" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path></svg>
+<svg class="faq-plus text-slate-500 flex-shrink-0 group-hover:text-primary transition-colors" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+</button>
+<div class="faq-answer overflow-hidden transition-all duration-300 ease-in-out max-h-0">
+<p class="text-slate-400 leading-relaxed text-sm md:text-base">Panda mendukung alur kerja banyak perangkat sekaligus. Pencerminan layar lokal dapat mendukung hingga 1.000 perangkat Android tergantung spesifikasi PC, metode koneksi, jaringan, dan konfigurasi perangkat.</p>
+</div>
+</div>
+<div class="faq-item border-b border-slate-800">
+<button type="button" aria-expanded="false" class="faq-button w-full py-6 flex items-center justify-between text-left group transition-colors" data-faq="3">
+<span class="faq-question text-lg font-semibold pr-8 transition-colors">Bisakah Panda mengendalikan beberapa perangkat Android secara bersamaan?</span>
+<svg class="faq-minus text-primary flex-shrink-0 hidden" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path></svg>
+<svg class="faq-plus text-slate-500 flex-shrink-0 group-hover:text-primary transition-colors" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+</button>
+<div class="faq-answer overflow-hidden transition-all duration-300 ease-in-out max-h-0">
+<p class="text-slate-400 leading-relaxed text-sm md:text-base">Ya. Panda mendukung kontrol satu-ke-banyak, sinkronisasi input, operasi massal, dan kontrol perangkat individu dari satu antarmuka.</p>
+</div>
+</div>
+<div class="faq-item border-b border-slate-800">
+<button type="button" aria-expanded="false" class="faq-button w-full py-6 flex items-center justify-between text-left group transition-colors" data-faq="4">
+<span class="faq-question text-lg font-semibold pr-8 transition-colors">Apakah Panda mendukung Multi-ADB?</span>
+<svg class="faq-minus text-primary flex-shrink-0 hidden" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path></svg>
+<svg class="faq-plus text-slate-500 flex-shrink-0 group-hover:text-primary transition-colors" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+</button>
+<div class="faq-answer overflow-hidden transition-all duration-300 ease-in-out max-h-0">
+<p class="text-slate-400 leading-relaxed text-sm md:text-base">Ya. Panda mendukung beberapa koneksi ADB secara paralel sehingga cocok untuk mengelola banyak perangkat Android.</p>
+</div>
+</div>
+<div class="faq-item border-b border-slate-800">
+<button type="button" aria-expanded="false" class="faq-button w-full py-6 flex items-center justify-between text-left group transition-colors" data-faq="5">
+<span class="faq-question text-lg font-semibold pr-8 transition-colors">Apakah Panda mendukung pencerminan layar Android nirkabel (Wi-Fi)?</span>
+<svg class="faq-minus text-primary flex-shrink-0 hidden" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path></svg>
+<svg class="faq-plus text-slate-500 flex-shrink-0 group-hover:text-primary transition-colors" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+</button>
+<div class="faq-answer overflow-hidden transition-all duration-300 ease-in-out max-h-0">
+<p class="text-slate-400 leading-relaxed text-sm md:text-base">Ya. Panda mendukung pencerminan layar melalui USB maupun Wi-Fi. Performa nirkabel bergantung pada kondisi jaringan dan perangkat.</p>
+</div>
+</div>
+<div class="faq-item border-b border-slate-800">
+<button type="button" aria-expanded="false" class="faq-button w-full py-6 flex items-center justify-between text-left group transition-colors" data-faq="6">
+<span class="faq-question text-lg font-semibold pr-8 transition-colors">Bisakah saya membagikan perangkat Android ke pengguna lain?</span>
+<svg class="faq-minus text-primary flex-shrink-0 hidden" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path></svg>
+<svg class="faq-plus text-slate-500 flex-shrink-0 group-hover:text-primary transition-colors" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+</button>
+<div class="faq-answer overflow-hidden transition-all duration-300 ease-in-out max-h-0">
+<p class="text-slate-400 leading-relaxed text-sm md:text-base">Ya. Panda menyediakan fitur berbagi perangkat sehingga perangkat Android yang terhubung dapat diakses bersama oleh tim.</p>
+</div>
+</div>
+<div class="faq-item border-b border-slate-800">
+<button type="button" aria-expanded="false" class="faq-button w-full py-6 flex items-center justify-between text-left group transition-colors" data-faq="7">
+<span class="faq-question text-lg font-semibold pr-8 transition-colors">Apakah Panda memerlukan akses Root?</span>
+<svg class="faq-minus text-primary flex-shrink-0 hidden" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path></svg>
+<svg class="faq-plus text-slate-500 flex-shrink-0 group-hover:text-primary transition-colors" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+</button>
+<div class="faq-answer overflow-hidden transition-all duration-300 ease-in-out max-h-0">
+<p class="text-slate-400 leading-relaxed text-sm md:text-base">Tidak. Panda menggunakan protokol ADB Android standar sehingga tidak memerlukan akses Root untuk pencerminan layar, kontrol sentuh, atau manajemen file.</p>
+</div>
+</div>
+<div class="faq-item border-b border-slate-800">
+<button type="button" aria-expanded="false" class="faq-button w-full py-6 flex items-center justify-between text-left group transition-colors" data-faq="8">
+<span class="faq-question text-lg font-semibold pr-8 transition-colors">Sistem operasi dan versi Android apa saja yang didukung Panda?</span>
+<svg class="faq-minus text-primary flex-shrink-0 hidden" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path></svg>
+<svg class="faq-plus text-slate-500 flex-shrink-0 group-hover:text-primary transition-colors" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+</button>
+<div class="faq-answer overflow-hidden transition-all duration-300 ease-in-out max-h-0">
+<p class="text-slate-400 leading-relaxed text-sm md:text-base">Panda mendukung Windows 10/11, macOS 12 atau lebih baru, dan Android 6.0 atau lebih baru.</p>
+</div>
+</div>
+<div class="faq-item border-b border-slate-800 last:border-0">
+<button type="button" aria-expanded="false" class="faq-button w-full py-6 flex items-center justify-between text-left group transition-colors" data-faq="9">
+<span class="faq-question text-lg font-semibold pr-8 transition-colors">Apakah Panda gratis digunakan?</span>
+<svg class="faq-minus text-primary flex-shrink-0 hidden" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path></svg>
+<svg class="faq-plus text-slate-500 flex-shrink-0 group-hover:text-primary transition-colors" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+</button>
+<div class="faq-answer overflow-hidden transition-all duration-300 ease-in-out max-h-0">
+<p class="text-slate-400 leading-relaxed text-sm md:text-base">Panda gratis hingga 40 perangkat, sedangkan Panda Classic gratis hingga 10 perangkat. Jika melebihi batas gratis, diperlukan langganan berbayar. Lisensi Panda dan Panda Classic terpisah.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA Section -->
+<section class="py-24 relative overflow-hidden" id="Download">
+<div class="max-w-5xl mx-auto px-6 text-center relative z-10">
+<div class="bg-gradient-to-r from-primary to-secondary p-[1px] rounded-[2rem]">
+<div class="bg-background rounded-[2rem] py-16 px-8">
+<h2 class="text-4xl md:text-6xl font-black text-white mb-6">Siap Mengunduh Panda Mirroring?</h2>
+<p class="text-slate-400 text-lg mb-10 max-w-2xl mx-auto">
+            Pilih sistem operasi Anda untuk mengunduh Panda atau Panda Classic.
+          </p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-2xl mx-auto">
+<div class="block px-6 py-5 border border-slate-700 rounded-xl bg-slate-900">
+<div class="text-left mb-3">
+<div class="flex items-center gap-2 mb-2">
+<svg class="text-primary" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><rect height="14" rx="2" width="20" x="2" y="3"></rect><line x1="8" x2="16" y1="21" y2="21"></line><line x1="12" x2="12" y1="17" y2="21"></line></svg>
+<span class="text-sm text-slate-400">Windows</span>
+</div>
+<div class="text-lg font-bold text-white">Mendukung Windows 10/11</div>
+</div>
+<div class="flex flex-col gap-2">
+<a class="inline-flex justify-center w-full px-4 py-2 text-sm font-semibold rounded-lg bg-gradient-primary hover:opacity-90 transition-all text-white" href="https://doc.some3c.com/panda-manual/download#id-1.panda-for-windows" target="_blank">Panda</a>
+<a class="inline-flex justify-center w-full px-4 py-2 text-sm font-semibold rounded-lg bg-gradient-primary hover:opacity-90 transition-all text-white" href="https://doc.some3c.com/panda-manual/download#id-2.panda-classic-for-windows" target="_blank">Panda Classic</a>
+</div>
+</div>
+<div class="block px-6 py-5 border border-slate-700 rounded-xl bg-slate-900">
+<div class="text-left mb-3">
+<div class="flex items-center gap-2 mb-2">
+<svg class="text-primary" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><rect height="14" rx="2" width="20" x="2" y="3"></rect><path d="M2 17h20"></path></svg>
+<span class="text-sm text-slate-400">MacOS</span>
+</div>
+<div class="text-lg font-bold text-white">Mendukung macOS</div>
+</div>
+<div class="flex flex-col gap-2">
+<a class="inline-flex justify-center w-full px-4 py-2 text-sm font-semibold rounded-lg bg-gradient-primary hover:opacity-90 transition-all text-white" href="https://doc.some3c.com/panda-manual/download#id-3.panda-classic-for-mac-os" target="_blank">Untuk Chip Apple Silicon (ARM)</a>
+<a class="inline-flex justify-center w-full px-4 py-2 text-sm font-semibold rounded-lg bg-gradient-primary hover:opacity-90 transition-all text-white" href="https://doc.some3c.com/panda-manual/download#id-3.panda-classic-for-mac-os" target="_blank">Untuk Chip Intel</a>
+</div>
+</div>
+</div>
+<p class="free-tier-note text-xs text-slate-500 mt-6 max-w-xl mx-auto">Gratis hingga 40 perangkat di Panda (10 perangkat di Panda Classic); melebihi batas gratis memerlukan langganan.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-slate-950 pt-20 pb-10 border-t border-slate-900">
+<div class="max-w-7xl mx-auto px-6">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-12 mb-16">
+<div class="col-span-2 md:col-span-2">
+<div class="flex items-center space-x-2 mb-6">
+<div class="w-8 h-8 rounded-lg shadow-neon-blue flex items-center justify-center bg-primary/20">
+<img alt="" class="w-full h-full object-contain" src="/favicon-48x48.png"/>
+</div>
+<span class="text-2xl font-bold text-white tracking-wide">Panda - Pencerminan Layar Android</span>
+</div>
+<p class="text-slate-400 max-w-sm mb-8">
+            Software manajemen banyak perangkat Android untuk developer, tim QA, dan operasional perangkat seluler.
+          </p>
+<div class="flex gap-4 mt-auto">
+<a class="p-2 bg-slate-900 rounded-lg hover:text-primary transition-colors border border-slate-800" href="https://t.me/+SgaBW1Dhb6JiMzQx" target="_blank"><svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><line x1="22" x2="11" y1="2" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg></a>
+<a class="p-2 bg-slate-900 rounded-lg hover:text-primary transition-colors border border-slate-800" href="https://some3c.com/" target="_blank"><svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg">
+<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><line x1="3" x2="21" y1="6" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path>
+</svg></a>
+<a class="p-2 bg-slate-900 rounded-lg hover:text-primary transition-colors border border-slate-800" href="https://www.youtube.com/@some3ccom" target="_blank"><svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg">
+<path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
+<polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+</svg></a>
+</div>
+</div>
+<div>
+<h4 class="text-white font-bold mb-6">Produk</h4>
+<ul class="space-y-4 text-slate-500">
+<li><a class="hover:text-primary transition-colors" href="https://doc.some3c.com/panda-manual/download" target="_blank">Unduhan</a></li>
+<li><a class="hover:text-primary transition-colors" href="#features">Fitur</a></li>
+<li><a class="hover:text-primary transition-colors" href="https://doc.some3c.com/panda-manual/members-and-versions" target="_blank">Langganan</a></li>
+<li><a class="hover:text-primary transition-colors" href="https://doc.some3c.com/panda-manual/quickstart" target="_blank">Dokumentasi</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-white font-bold mb-6">Dukungan</h4>
+<ul class="space-y-4 text-slate-500">
+<li><a class="hover:text-primary transition-colors" href="https://doc.some3c.com/panda-manual/quickstart" target="_blank">Dokumentasi</a></li>
+<li><a class="hover:text-primary transition-colors" href="https://doc.some3c.com/panda-manual/contact-us" target="_blank">Pusat Bantuan</a></li>
+<li><a class="hover:text-primary transition-colors" href="https://t.me/+SgaBW1Dhb6JiMzQx" target="_blank">Komunitas</a></li>
+<li><a class="hover:text-primary transition-colors" href="https://doc.some3c.com/panda-manual/api-interface-documentation" target="_blank">API</a></li>
+</ul>
+</div>
+</div>
+<div class="pt-10 border-t border-slate-900 flex flex-col md:flex-row items-center justify-between gap-6">
+<div class="text-slate-600 text-sm">
+          © 2026 Panda Some3C Software. Hak cipta dilindungi.
+        </div>
+</div>
+</div>
+</footer>
+<!-- Language dropdown click-outside & Escape handler -->
+<script>
+(function() {
+  function closeLangDropdown() {
+    const dropdown = document.querySelector('.lang-dropdown');
+    if (dropdown && dropdown.classList.contains('open')) {
+      dropdown.classList.remove('open');
+      const btn = dropdown.querySelector('button[aria-expanded]');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
+  }
+  document.addEventListener('click', function(e) {
+    const dropdown = document.querySelector('.lang-dropdown');
+    if (dropdown && !dropdown.contains(e.target)) {
+      closeLangDropdown();
+    }
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      closeLangDropdown();
+      const mobileNav = document.getElementById('mobile-nav');
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      if (mobileNav && !mobileNav.classList.contains('hidden')) {
+        mobileNav.classList.add('hidden');
+        if (mobileBtn) mobileBtn.setAttribute('aria-expanded', 'false');
+      }
+    }
+  });
+  document.addEventListener('DOMContentLoaded', function() {
+    const mobileNav = document.getElementById('mobile-nav');
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    if (mobileNav) {
+      mobileNav.querySelectorAll('a').forEach(function(a) {
+        a.addEventListener('click', function() {
+          mobileNav.classList.add('hidden');
+          if (mobileBtn) mobileBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+  });
+})();
+</script>
+<!-- FAQ JavaScript -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+      let openFaq = 0;
+      const faqButtons = document.querySelectorAll('.faq-button');
+      faqButtons.forEach(button => {
+        button.addEventListener('click', function() {
+          const faqIndex = parseInt(this.getAttribute('data-faq'));
+          const answer = this.nextElementSibling;
+          const question = this.querySelector('.faq-question');
+          const minusIcon = this.querySelector('.faq-minus');
+          const plusIcon = this.querySelector('.faq-plus');
+          if (openFaq === faqIndex) {
+            answer.style.maxHeight = '0';
+            answer.classList.remove('pb-6');
+            question.classList.remove('text-primary');
+            question.classList.add('text-slate-200');
+            minusIcon.classList.add('hidden');
+            plusIcon.classList.remove('hidden');
+            this.setAttribute('aria-expanded', 'false');
+            openFaq = null;
+          } else {
+            faqButtons.forEach(btn => {
+              const idx = parseInt(btn.getAttribute('data-faq'));
+              if (idx === openFaq) {
+                const otherAnswer = btn.nextElementSibling;
+                const otherQuestion = btn.querySelector('.faq-question');
+                const otherMinus = btn.querySelector('.faq-minus');
+                const otherPlus = btn.querySelector('.faq-plus');
+                otherAnswer.style.maxHeight = '0';
+                otherAnswer.classList.remove('pb-6');
+                otherQuestion.classList.remove('text-primary');
+                otherQuestion.classList.add('text-slate-200');
+                otherMinus.classList.add('hidden');
+                otherPlus.classList.remove('hidden');
+                btn.setAttribute('aria-expanded', 'false');
+              }
+            });
+            answer.style.maxHeight = answer.scrollHeight + 'px';
+            answer.classList.add('pb-6');
+            question.classList.remove('text-slate-200');
+            question.classList.add('text-primary');
+            minusIcon.classList.remove('hidden');
+            plusIcon.classList.add('hidden');
+            this.setAttribute('aria-expanded', 'true');
+            openFaq = faqIndex;
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

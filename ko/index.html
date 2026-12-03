@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Panda - Android 화면 미러링 & 다중 기기 제어</title>
+<title>Panda Mirroring | Android 화면 미러링 및 다중 기기 제어</title>
 <meta name="description" content="Panda는 Windows 또는 Mac에서 여러 Android 기기를 관리, 동기화 및 자동화하기 위한 Android 화면 미러링 및 다중 기기 제어 소프트웨어입니다.">
 <meta name="keywords" content="Panda Android 미러링, 폰팜 소프트웨어, 폰팜 설정, PC에서 Android 제어, Android를 PC로 미러링, PC용 화면 미러링, Android 화면 미러링, 여러 Android 기기 제어, 여러 Android 기기 관리, Android 동기화 제어, Android 자동화, 스크립트 자동화">
 <!-- Open Graph / Social Media -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Panda - 전문 다중 기기 관리">
 <meta property="og:description" content="차세대 다중 기기 관리 센터. 대규모 Android 폰 동기화 및 자동 제어 지원.">
-<meta property="og:image" content="https://raw.githubusercontent.com/Duckkkking/Panda/refs/heads/main/ue.jpg">
+<meta property="og:image" content="https://panda.some3c.com/ue.jpg">
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -76,12 +76,20 @@
       position: relative;
     }
     .lang-dropdown-menu {
+      inset-inline-end: 0;
+      max-width: calc(100vw - 1.5rem);
+      max-height: 70vh;
+      overflow-y: auto;
       display: none;
       opacity: 0;
       transform: translateY(-8px);
       transition: opacity 0.2s ease, transform 0.2s ease;
     }
     .lang-dropdown.open .lang-dropdown-menu {
+      inset-inline-end: 0;
+      max-width: calc(100vw - 1.5rem);
+      max-height: 70vh;
+      overflow-y: auto;
       display: block;
       opacity: 1;
       transform: translateY(0);
@@ -108,6 +116,7 @@
 <link rel="alternate" hreflang="ko" href="https://panda.some3c.com/ko/">
 <link rel="alternate" hreflang="ar" href="https://panda.some3c.com/ar/">
 <link rel="alternate" hreflang="he" href="https://panda.some3c.com/he/">
+<link rel="alternate" hreflang="id" href="https://panda.some3c.com/id/">
 <link rel="alternate" hreflang="x-default" href="https://panda.some3c.com/">
 <script>
 (function () {
@@ -124,7 +133,7 @@
       'es': '/es/', 'de': '/de/', 'fr': '/fr/', 'it': '/it/',
       'pt': '/pt-br/', 'pt-br': '/pt-br/', 'ru': '/ru/',
       'nl': '/nl/', 'ja': '/ja/', 'ko': '/ko/',
-      'ar': '/ar/', 'he': '/he/', 'en': '/en/'
+      'ar': '/ar/', 'he': '/he/', 'id': '/id/', 'en': '/en/'
     };
     const lc = lang.toLowerCase().split(/[-_]/)[0];
     const fc = lang.toLowerCase().replace('_', '-');
@@ -140,41 +149,41 @@
 <body class="bg-background text-slate-200 font-sans antialiased overflow-x-hidden">
 <!-- Navigation -->
 <nav class="fixed w-full z-50 top-0 border-b border-slate-800 bg-background/80 backdrop-blur-md">
-<div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+<div class="max-w-7xl mx-auto flex items-center justify-between gap-1.5 px-2.5 sm:px-6 py-3 sm:py-4">
 <div class="flex items-center space-x-2">
-<div class="shadow-neon-blue rounded-lg overflow-hidden flex items-center justify-center w-8 h-8 bg-primary/20">
-<img alt="Logo" class="w-6 h-6 object-contain" src="https://raw.githubusercontent.com/Duckkkking/panda/refs/heads/main/icon1.png"/>
+<div class="shadow-neon-blue rounded-lg overflow-hidden flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 bg-primary/20 shrink-0">
+<img alt="Logo" class="w-6 h-6 object-contain" src="/favicon-48x48.png"/>
 </div>
-<span class="text-xl font-bold text-white tracking-wide">Panda - Android Screen Projection</span>
+<span class="text-sm sm:text-base xl:text-xl font-bold text-white tracking-wide whitespace-nowrap">Panda<span class="hidden xl:inline"> - Android Screen Projection</span></span>
 </div>
-<div class="hidden md:flex space-x-8 font-medium">
+<div class="hidden lg:flex space-x-6 font-medium">
 <a class="text-primary transition-colors hover:text-white" href="#">홈</a>
 <a class="text-slate-400 hover:text-primary transition-colors" href="#features">기능</a>
 <a class="text-slate-400 hover:text-primary transition-colors" href="#guide">가이드</a>
 <a class="text-slate-400 hover:text-primary transition-colors" href="#faq">FAQ</a>
 <a class="text-slate-400 hover:text-primary transition-colors" href="https://doc.some3c.com/panda-manual/quickstart" target="_blank">문서</a>
 </div>
-<div class="flex items-center space-x-3">
-<a href="https://some3c.com" target="_blank"><button class="hidden sm:flex items-center gap-2 px-4 py-2 border border-slate-700 hover:bg-slate-800 rounded-lg text-sm font-medium transition-colors">
+<div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+<a href="https://some3c.com" target="_blank" rel="noopener noreferrer" class="hidden md:flex items-center gap-1.5 px-3 py-1.5 border border-slate-700 hover:bg-slate-800 rounded-lg text-sm font-medium transition-colors">
 <svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
           Store
-        </button></a>
-<a href="https://doc.some3c.com/panda-manual/download" target="_blank"><button class="flex items-center gap-2 px-4 py-2 bg-gradient-primary hover:opacity-90 rounded-lg text-sm font-medium text-white shadow-neon-blue transition-opacity">
-<svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>
-          Download
-        </button></a>
+        </a>
+<a href="#Download" class="flex items-center gap-1.5 px-2 sm:px-3.5 py-1.5 sm:py-2 bg-gradient-primary text-xs sm:text-sm whitespace-nowrap max-w-[96px] sm:max-w-none truncate hover:opacity-90 rounded-lg text-sm font-medium text-white shadow-neon-blue transition-opacity">
+<svg class="hidden sm:block" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>
+          다운로드</a>
+<button id="mobile-menu-btn" type="button" aria-label="Menu" aria-expanded="false" class="lg:hidden p-1.5 sm:p-2 border border-slate-700 hover:bg-slate-800 rounded-lg text-slate-300" onclick="const m=document.getElementById('mobile-nav');const o=m.classList.toggle('hidden');this.setAttribute('aria-expanded',!o)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
 <!-- Language Dropdown -->
-<div class="lang-dropdown relative ml-1" data-language-switcher>
-  <button class="flex items-center gap-1.5 px-3 py-2 border border-slate-700 hover:bg-slate-800 rounded-lg text-sm font-medium transition-colors" onclick="document.querySelector('.lang-dropdown').classList.toggle('open')">
+<div class="lang-dropdown relative" data-language-switcher>
+  <button class="flex items-center gap-1 px-2 sm:px-3 py-1.5 sm:py-2 border border-slate-700 text-xs sm:text-sm whitespace-nowrap hover:bg-slate-800 rounded-lg text-sm font-medium transition-colors" type="button" aria-haspopup="true" aria-expanded="false" onclick="const d=this.closest('.lang-dropdown');const o=d.classList.toggle('open');this.setAttribute('aria-expanded',o)">
     <svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg">
       <circle cx="12" cy="12" r="10"></circle>
       <path d="M2 12h20"></path>
       <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
     </svg>
     <span class="text-slate-300">KO</span>
-    <svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="14" xmlns="http://www.w3.org/2000/svg"><polyline points="6 9 12 15 18 9"></polyline></svg>
+    <svg class="hidden sm:block" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="14" xmlns="http://www.w3.org/2000/svg"><polyline points="6 9 12 15 18 9"></polyline></svg>
   </button>
-  <div class="lang-dropdown-menu absolute right-0 mt-2 w-48 bg-surface border border-slate-700 rounded-xl shadow-2xl overflow-hidden z-50">
+  <div class="lang-dropdown-menu absolute end-0 mt-2 w-48 bg-surface border border-slate-700 rounded-xl shadow-2xl overflow-hidden z-50">
     <a class="flex items-center gap-2 px-4 py-2.5 text-sm text-slate-300 hover:bg-slate-800" href="/" onclick="localStorage.setItem('panda-language-choice','en')">
       <span>English</span>
       <span class="ml-auto text-xs text-slate-500">EN</span>
@@ -223,11 +232,23 @@
       <span>עברית</span>
       <span class="ml-auto text-xs text-slate-500">HE</span>
     </a>
+    <a class="flex items-center gap-2 px-4 py-2.5 text-sm text-slate-300 hover:bg-slate-800" href="/id/" onclick="localStorage.setItem('panda-language-choice','id')">
+      <span>Bahasa Indonesia</span>
+      <span class="ml-auto text-xs text-slate-500">ID</span>
+    </a>
   </div>
 </div>
 </div>
 </div>
+<div id="mobile-nav" class="hidden lg:hidden border-t border-slate-800 bg-background/95 px-4 py-3 space-y-2 text-sm">
+  <a class="block py-1.5 text-slate-300 hover:text-primary" href="#features">기능</a>
+  <a class="block py-1.5 text-slate-300 hover:text-primary" href="#guide">가이드</a>
+  <a class="block py-1.5 text-slate-300 hover:text-primary" href="#faq">FAQ</a>
+  <a class="block py-1.5 text-slate-300 hover:text-primary" href="#Download">다운로드</a>
+  <a class="block py-1.5 text-slate-300 hover:text-primary" href="https://doc.some3c.com/panda-manual/quickstart" target="_blank" rel="noopener noreferrer">문서</a>
+</div>
 </nav>
+<main>
 <!-- Hero Section -->
 <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
 <div class="absolute top-0 left-1/4 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px] pointer-events-none"></div>
@@ -239,35 +260,28 @@
 <div class="relative flex h-3 w-3">
 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
 <span class="relative inline-flex rounded-full h-3 w-3 flex items-center justify-center">
-<img class="w-full h-full object-contain" src="https://raw.githubusercontent.com/Duckkkking/panda/refs/heads/main/icon1.png"/>
+<img alt="" class="w-full h-full object-contain" src="/favicon-48x48.png"/>
 </span></div>
             항상 최신
           </div>
 <h1 class="text-4xl md:text-7xl font-extrabold tracking-tight text-white leading-[1.1] mb-6">
-            차세대 <br/>
-<span class="text-gradient">다중 기기</span><br/>
-            커맨드 센터
+            Android용 <br/><span class="text-gradient">Panda Mirroring</span>
           </h1>
 <p class="text-lg md:text-xl text-slate-400 mb-10 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-            전문 개발자와 QA 팀을 위해 제작. 단일 인터페이스에서 수백 대의 기기를 제어, 동기화 및 자동화하여 생산성을 극대화.
+            Windows 또는 macOS에서 여러 Android 기기를 미러링하고 제어하세요. 기기 그룹화, 입력 동기화 및 앱 테스트를 하나의 화면에서 관리할 수 있습니다.
           </p>
 <div class="flex flex-wrap justify-center lg:justify-start gap-4 mb-12">
-<a href="#Download">
-<button class="bg-gradient-primary hover:scale-105 active:scale-95 text-white font-bold py-4 px-10 rounded-xl shadow-neon-blue transition-all flex items-center gap-2 group">
+<a href="#Download" class="bg-gradient-primary hover:scale-105 active:scale-95 text-white font-bold py-4 px-10 rounded-xl shadow-neon-blue transition-all flex items-center gap-2 group">
 <svg class="group-hover:translate-y-0.5 transition-transform" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="22" xmlns="http://www.w3.org/2000/svg">
 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line>
 </svg>
-                무료 체험 시작
-              </button>
-</a>
-<a href="https://youtu.be/L8h_i-ut1RM" target="_blank">
-<button class="border border-slate-600 hover:bg-slate-800 text-white font-bold py-4 px-10 rounded-xl transition-all flex items-center gap-2">
+                Panda 다운로드</a>
+<a href="https://youtu.be/L8h_i-ut1RM" target="_blank" rel="noopener noreferrer" class="border border-slate-600 hover:bg-slate-800 text-white font-bold py-4 px-10 rounded-xl transition-all flex items-center gap-2">
 <svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg">
 <polygon points="5 3 19 12 5 21 5 3"></polygon>
 </svg>
                 데모 보기
-              </button>
-</a>
+              </a>
 </div>
 <div class="flex flex-wrap justify-center lg:justify-start gap-6 opacity-60 grayscale hover:grayscale-0 transition-all text-sm">
 <div class="flex items-center gap-2">
@@ -293,7 +307,7 @@
 </div>
 <div class="lg:w-1/2 mt-16 lg:mt-0 relative">
 <div class="relative z-10 bg-slate-900 border border-slate-700 p-2 rounded-2xl shadow-2xl transform lg:rotate-2 hover:rotate-0 transition-transform duration-500">
-<img alt="Dashboard Preview" class="rounded-xl w-full h-auto grayscale-[0.2]" src="https://raw.githubusercontent.com/Duckkkking/panda/refs/heads/main/ue.jpg">
+<img alt="Dashboard Preview" class="rounded-xl w-full h-auto grayscale-[0.2]" src="/ue.jpg">
 <div class="absolute -bottom-6 -right-6 bg-surface border border-slate-700 p-4 rounded-xl shadow-xl hidden md:block">
 <div class="flex items-center gap-3 mb-2">
 <div class="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
@@ -498,21 +512,21 @@
 <div class="flex gap-6 group">
 <div class="flex-shrink-0 w-12 h-12 bg-slate-800 rounded-full flex items-center justify-center text-primary font-bold group-hover:bg-primary group-hover:text-white transition-all duration-300">01</div>
 <div>
-<h4 class="text-xl font-bold text-white mb-2">다운로드 & 설치</h4>
+<h3 class="text-xl font-bold text-white mb-2">다운로드 & 설치</h3>
 <p class="text-slate-400 leading-relaxed">웹사이트에서 인스톨러를 다운로드하고 한 번 클릭으로 실행합니다.</p>
 </div>
 </div>
 <div class="flex gap-6 group">
 <div class="flex-shrink-0 w-12 h-12 bg-slate-800 rounded-full flex items-center justify-center text-primary font-bold group-hover:bg-primary group-hover:text-white transition-all duration-300">02</div>
 <div>
-<h4 class="text-xl font-bold text-white mb-2">ADB 모드 활성화</h4>
+<h3 class="text-xl font-bold text-white mb-2">ADB 모드 활성화</h3>
 <p class="text-slate-400 leading-relaxed">전화를 컴퓨터에 연결 - 개발자 모드 활성화 - USB 디버깅 옵션 활성화 - PC 접근 허용.</p>
 </div>
 </div>
 <div class="flex gap-6 group">
 <div class="flex-shrink-0 w-12 h-12 bg-slate-800 rounded-full flex items-center justify-center text-primary font-bold group-hover:bg-primary group-hover:text-white transition-all duration-300">03</div>
 <div>
-<h4 class="text-xl font-bold text-white mb-2">관리 시작</h4>
+<h3 class="text-xl font-bold text-white mb-2">관리 시작</h3>
 <p class="text-slate-400 leading-relaxed">기기가 자동으로 Panda 패널에 표시됩니다. 즉시 동기화 또는 개별 제어를 시작할 수 있습니다.</p>
 </div>
 </div>
@@ -521,14 +535,14 @@
 <div class="lg:w-1/2">
 <div class="bg-gradient-to-br from-primary/20 to-secondary/20 p-8 rounded-3xl border border-white/5">
 <div class="aspect-video bg-slate-950 rounded-xl overflow-hidden flex items-center justify-center relative group cursor-pointer">
-<img alt="Tutorial" class="opacity-40 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://raw.githubusercontent.com/Duckkkking/panda/refs/heads/main/usb-debugging.jpg">
+<img alt="Tutorial" class="opacity-40 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="/usb-debugging.jpg" loading="lazy">
 <div class="absolute inset-0 flex items-center justify-center">
 <div class="w-20 h-20 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform">
-<a href="https://doc.some3c.com/panda-manual/usb-connect-phone#id-2..how-to-turn-on-usb-debugging-mode" target="_blank"><svg class="text-white ml-1" fill="currentColor" height="32" viewBox="0 0 24 24" width="32" xmlns="http://www.w3.org/2000/svg"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg></a>
+<a href="https://doc.some3c.com/panda-manual/usb-connect-phone#id-2..how-to-turn-on-usb-debugging-mode" target="_blank" rel="noopener noreferrer" aria-label="USB 디버깅 활성화"><svg class="text-white ml-1" fill="currentColor" height="32" viewBox="0 0 24 24" width="32" xmlns="http://www.w3.org/2000/svg"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg></a>
 </div>
 </div>
 </div>
-<p class="mt-6 text-center text-sm text-slate-400 italic font-medium">"모바일 앱 테스트에 사용한 가장 직관적인 다중 기기 매니저." — Tech Review Weekly</p>
+<p class="mt-6 text-center text-sm text-slate-400 font-medium">USB 및 Wi-Fi ADB 연결 — 루팅 없이 실시간으로 Android 기기를 제어하세요.</p>
 </div>
 </div>
 </div>
@@ -554,9 +568,9 @@
 </div>
 </div>
 <div class="relative mx-auto border border-slate-700 rounded-2xl overflow-hidden bg-slate-950 shadow-2xl transition-all duration-500 hover:border-primary/30" style="max-width: 100%;">
-<img alt="Panda Android Screen Projection" class="w-full h-auto block" id="img-desktop" src="https://raw.githubusercontent.com/Duckkkking/Panda/refs/heads/main/pandas.jpg" style="width: 2160px; max-width: 100%;"/>
-<img alt="Panda Classic Android Screen Projection" class="w-full h-auto hidden" id="img-PandaClassic" src="https://raw.githubusercontent.com/Duckkkking/Panda/refs/heads/main/PandaClassic.jpg" style="width: 2160px; max-width: 100%;"/>
-<img alt="Panda Mac OS Android Screen Projection" class="w-full h-auto hidden" id="img-PandaMac" src="https://raw.githubusercontent.com/Duckkkking/Panda/refs/heads/main/PandaClassic.jpg" style="width: 2160px; max-width: 100%;"/>
+<img alt="Panda Android Screen Projection" class="w-full h-auto block" id="img-desktop" src="/pandas.jpg" loading="lazy" style="width: 2160px; max-width: 100%;"/>
+<img alt="Panda Classic Android Screen Projection" class="w-full h-auto hidden" id="img-PandaClassic" src="/PandaClassic.jpg" loading="lazy" style="width: 2160px; max-width: 100%;"/>
+<img alt="Panda Mac OS Android Screen Projection" class="w-full h-auto hidden" id="img-PandaMac" src="/PandaClassic.jpg" loading="lazy" style="width: 2160px; max-width: 100%;"/>
 </div>
 </div>
 </section>
@@ -590,7 +604,7 @@
 </div>
 <div class="bg-surface rounded-3xl border border-slate-800 p-8 md:p-12 shadow-2xl">
 <div class="faq-item border-b border-slate-800">
-<button class="faq-button w-full py-6 flex items-center justify-between text-left group transition-colors" data-faq="0">
+<button type="button" aria-expanded="true" class="faq-button w-full py-6 flex items-center justify-between text-left group transition-colors" data-faq="0">
 <span class="faq-question text-lg font-semibold pr-8 transition-colors text-primary">Panda의 Android 화면 미러링이란 무엇입니까?</span>
 <svg class="faq-minus text-primary flex-shrink-0" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path></svg>
 <svg class="faq-plus text-slate-500 flex-shrink-0 hidden group-hover:text-primary transition-colors" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
@@ -600,7 +614,7 @@
 </div>
 </div>
 <div class="faq-item border-b border-slate-800">
-<button class="faq-button w-full py-6 flex items-center justify-between text-left group transition-colors" data-faq="1">
+<button type="button" aria-expanded="false" class="faq-button w-full py-6 flex items-center justify-between text-left group transition-colors" data-faq="1">
 <span class="faq-question text-lg font-semibold pr-8 transition-colors">Panda Mirroring을 어떻게 다운로드합니까?</span>
 <svg class="faq-minus text-primary flex-shrink-0 hidden" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path></svg>
 <svg class="faq-plus text-slate-500 flex-shrink-0 group-hover:text-primary transition-colors" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
@@ -610,7 +624,7 @@
 </div>
 </div>
 <div class="faq-item border-b border-slate-800">
-<button class="faq-button w-full py-6 flex items-center justify-between text-left group transition-colors" data-faq="2">
+<button type="button" aria-expanded="false" class="faq-button w-full py-6 flex items-center justify-between text-left group transition-colors" data-faq="2">
 <span class="faq-question text-lg font-semibold pr-8 transition-colors">Panda는 몇 대의 Android 기기를 제어할 수 있습니까?</span>
 <svg class="faq-minus text-primary flex-shrink-0 hidden" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path></svg>
 <svg class="faq-plus text-slate-500 flex-shrink-0 group-hover:text-primary transition-colors" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
@@ -620,7 +634,7 @@
 </div>
 </div>
 <div class="faq-item border-b border-slate-800">
-<button class="faq-button w-full py-6 flex items-center justify-between text-left group transition-colors" data-faq="3">
+<button type="button" aria-expanded="false" class="faq-button w-full py-6 flex items-center justify-between text-left group transition-colors" data-faq="3">
 <span class="faq-question text-lg font-semibold pr-8 transition-colors">Panda는 여러 Android 기기를 동시에 제어할 수 있습니까?</span>
 <svg class="faq-minus text-primary flex-shrink-0 hidden" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path></svg>
 <svg class="faq-plus text-slate-500 flex-shrink-0 group-hover:text-primary transition-colors" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
@@ -630,7 +644,7 @@
 </div>
 </div>
 <div class="faq-item border-b border-slate-800">
-<button class="faq-button w-full py-6 flex items-center justify-between text-left group transition-colors" data-faq="4">
+<button type="button" aria-expanded="false" class="faq-button w-full py-6 flex items-center justify-between text-left group transition-colors" data-faq="4">
 <span class="faq-question text-lg font-semibold pr-8 transition-colors">Panda는 Multi-ADB를 지원합니까?</span>
 <svg class="faq-minus text-primary flex-shrink-0 hidden" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path></svg>
 <svg class="faq-plus text-slate-500 flex-shrink-0 group-hover:text-primary transition-colors" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
@@ -640,7 +654,7 @@
 </div>
 </div>
 <div class="faq-item border-b border-slate-800">
-<button class="faq-button w-full py-6 flex items-center justify-between text-left group transition-colors" data-faq="5">
+<button type="button" aria-expanded="false" class="faq-button w-full py-6 flex items-center justify-between text-left group transition-colors" data-faq="5">
 <span class="faq-question text-lg font-semibold pr-8 transition-colors">Panda는 무선 Android 화면 미러링을 지원합니까?</span>
 <svg class="faq-minus text-primary flex-shrink-0 hidden" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path></svg>
 <svg class="faq-plus text-slate-500 flex-shrink-0 group-hover:text-primary transition-colors" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
@@ -650,7 +664,7 @@
 </div>
 </div>
 <div class="faq-item border-b border-slate-800">
-<button class="faq-button w-full py-6 flex items-center justify-between text-left group transition-colors" data-faq="6">
+<button type="button" aria-expanded="false" class="faq-button w-full py-6 flex items-center justify-between text-left group transition-colors" data-faq="6">
 <span class="faq-question text-lg font-semibold pr-8 transition-colors">Android 기기를 다른 사용자와 공유할 수 있습니까?</span>
 <svg class="faq-minus text-primary flex-shrink-0 hidden" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path></svg>
 <svg class="faq-plus text-slate-500 flex-shrink-0 group-hover:text-primary transition-colors" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
@@ -660,7 +674,7 @@
 </div>
 </div>
 <div class="faq-item border-b border-slate-800">
-<button class="faq-button w-full py-6 flex items-center justify-between text-left group transition-colors" data-faq="7">
+<button type="button" aria-expanded="false" class="faq-button w-full py-6 flex items-center justify-between text-left group transition-colors" data-faq="7">
 <span class="faq-question text-lg font-semibold pr-8 transition-colors">Panda는 Root 접근이 필요합니까?</span>
 <svg class="faq-minus text-primary flex-shrink-0 hidden" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path></svg>
 <svg class="faq-plus text-slate-500 flex-shrink-0 group-hover:text-primary transition-colors" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
@@ -670,7 +684,7 @@
 </div>
 </div>
 <div class="faq-item border-b border-slate-800">
-<button class="faq-button w-full py-6 flex items-center justify-between text-left group transition-colors" data-faq="8">
+<button type="button" aria-expanded="false" class="faq-button w-full py-6 flex items-center justify-between text-left group transition-colors" data-faq="8">
 <span class="faq-question text-lg font-semibold pr-8 transition-colors">Panda는 어떤 운영체제와 Android 버전을 지원합니까?</span>
 <svg class="faq-minus text-primary flex-shrink-0 hidden" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path></svg>
 <svg class="faq-plus text-slate-500 flex-shrink-0 group-hover:text-primary transition-colors" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
@@ -680,13 +694,13 @@
 </div>
 </div>
 <div class="faq-item border-b border-slate-800 last:border-0">
-<button class="faq-button w-full py-6 flex items-center justify-between text-left group transition-colors" data-faq="9">
+<button type="button" aria-expanded="false" class="faq-button w-full py-6 flex items-center justify-between text-left group transition-colors" data-faq="9">
 <span class="faq-question text-lg font-semibold pr-8 transition-colors">Panda는 무료입니까?</span>
 <svg class="faq-minus text-primary flex-shrink-0 hidden" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path></svg>
 <svg class="faq-plus text-slate-500 flex-shrink-0 group-hover:text-primary transition-colors" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
 </button>
 <div class="faq-answer overflow-hidden transition-all duration-300 ease-in-out max-h-0">
-<p class="text-slate-400 leading-relaxed text-sm md:text-base">Panda는 처음 40대의 기기에 무료 사용 옵션을 제공합니다. 추가 기기는 프리미엄 구독이 필요할 수 있습니다. Panda Classic은 별도의 라이선스가 있으며 Panda 라이선스와 교환할 수 없습니다.</p>
+<p class="text-slate-400 leading-relaxed text-sm md:text-base">Panda는 최대 40대, Panda Classic은 최대 10대까지 무료로 사용할 수 있습니다. 무료 한도를 초과하면 구독이 필요하며, 두 라이선스는 별도입니다.</p>
 </div>
 </div>
 </div>
@@ -699,7 +713,7 @@
 <div class="bg-background rounded-[2rem] py-16 px-8">
 <h2 class="text-4xl md:text-6xl font-black text-white mb-6">효율성을 극대화할 준비가 되셨나요?</h2>
 <p class="text-slate-400 text-lg mb-10 max-w-2xl mx-auto">
-            전 세계 10,000명 이상의 전문가와 함께하세요. 지금 다운로드하고 전체 기능 체험을 시작하세요.
+            운영체제에 맞는 Panda 또는 Panda Classic 버전을 다운로드하세요.
           </p>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-2xl mx-auto">
 <div class="block px-6 py-5 border border-slate-700 rounded-xl bg-slate-900">
@@ -729,10 +743,12 @@
 </div>
 </div>
 </div>
+<p class="free-tier-note text-xs text-slate-500 mt-6 max-w-xl mx-auto">Panda는 최대 40대까지 무료(Panda Classic은 최대 10대 무료)이며, 무료 한도 초과 시 구독이 필요합니다.</p>
 </div>
 </div>
 </div>
 </section>
+</main>
 <!-- Footer -->
 <footer class="bg-slate-950 pt-20 pb-10 border-t border-slate-900">
 <div class="max-w-7xl mx-auto px-6">
@@ -740,7 +756,7 @@
 <div class="col-span-2 md:col-span-2">
 <div class="flex items-center space-x-2 mb-6">
 <div class="w-8 h-8 rounded-lg shadow-neon-blue flex items-center justify-center bg-primary/20">
-<img class="w-full h-full object-contain" src="https://raw.githubusercontent.com/Duckkkking/panda/refs/heads/main/icon1.png"/>
+<img alt="" class="w-full h-full object-contain" src="/favicon-48x48.png"/>
 </div>
 <span class="text-2xl font-bold text-white tracking-wide">Panda - Android Screen Projection</span>
 </div>
@@ -784,14 +800,47 @@
 </div>
 </div>
 </footer>
-<!-- Language dropdown click-outside handler -->
+<!-- Language dropdown click-outside & Escape handler -->
 <script>
-document.addEventListener('click', function(e) {
-  const dropdown = document.querySelector('.lang-dropdown');
-  if (dropdown && !dropdown.contains(e.target)) {
-    dropdown.classList.remove('open');
+(function() {
+  function closeLangDropdown() {
+    const dropdown = document.querySelector('.lang-dropdown');
+    if (dropdown && dropdown.classList.contains('open')) {
+      dropdown.classList.remove('open');
+      const btn = dropdown.querySelector('button[aria-expanded]');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
   }
-});
+  document.addEventListener('click', function(e) {
+    const dropdown = document.querySelector('.lang-dropdown');
+    if (dropdown && !dropdown.contains(e.target)) {
+      closeLangDropdown();
+    }
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      closeLangDropdown();
+      const mobileNav = document.getElementById('mobile-nav');
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      if (mobileNav && !mobileNav.classList.contains('hidden')) {
+        mobileNav.classList.add('hidden');
+        if (mobileBtn) mobileBtn.setAttribute('aria-expanded', 'false');
+      }
+    }
+  });
+  document.addEventListener('DOMContentLoaded', function() {
+    const mobileNav = document.getElementById('mobile-nav');
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    if (mobileNav) {
+      mobileNav.querySelectorAll('a').forEach(function(a) {
+        a.addEventListener('click', function() {
+          mobileNav.classList.add('hidden');
+          if (mobileBtn) mobileBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+  });
+})();
 </script>
 <!-- FAQ JavaScript -->
 <script>
@@ -812,6 +861,7 @@ document.addEventListener('click', function(e) {
             question.classList.add('text-slate-200');
             minusIcon.classList.add('hidden');
             plusIcon.classList.remove('hidden');
+            this.setAttribute('aria-expanded', 'false');
             openFaq = null;
           } else {
             faqButtons.forEach(btn => {
@@ -827,6 +877,7 @@ document.addEventListener('click', function(e) {
                 otherQuestion.classList.add('text-slate-200');
                 otherMinus.classList.add('hidden');
                 otherPlus.classList.remove('hidden');
+                btn.setAttribute('aria-expanded', 'false');
               }
             });
             answer.style.maxHeight = answer.scrollHeight + 'px';
@@ -835,6 +886,7 @@ document.addEventListener('click', function(e) {
             question.classList.add('text-primary');
             minusIcon.classList.remove('hidden');
             plusIcon.classList.add('hidden');
+            this.setAttribute('aria-expanded', 'true');
             openFaq = faqIndex;
           }
         });
